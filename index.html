@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TruthChain — Blockchain Identity Verification</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" stroke="var(--accent)" stroke-width="2" fill="none"/>
+          <polygon points="18,8 28,13 28,23 18,28 8,23 8,13" stroke="var(--accent2)" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <circle cx="18" cy="18" r="4" fill="var(--accent)"/>
+        </svg>
+      </div>
+      <span class="logo-text">TruthChain</span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+      <li><a href="#" class="nav-link" data-page="verify">Verify</a></li>
+      <li><a href="#" class="nav-link" data-page="compare">Compare</a></li>
+      <li><a href="#" class="nav-link" data-page="upload">Upload</a></li>
+      <li><a href="#" class="nav-link" data-page="dashboard">Dashboard</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span class="theme-icon" id="themeIcon">☾</span>
+      </button>
+      <button class="wallet-btn" id="walletBtn">
+        <span class="wallet-icon">⬡</span>
+        <span id="walletText">Connect Wallet</span>
+      </button>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── PAGES WRAPPER ─── -->
+<main class="pages-wrapper">
+
+  <!-- ══════════════════════════════════════
+       HOME PAGE
+  ══════════════════════════════════════ -->
+  <section class="page active" id="page-home">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-bg">
+        <div class="hero-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Niral Thiruvizha 3.0 — Hackathon Project
+        </div>
+        <h1 class="hero-title">
+          Blockchain-Powered<br/>
+          <span class="gradient-text">Identity Truth Layer</span>
+        </h1>
+        <p class="hero-sub">
+          AI-driven detection engine that exposes fake social media profiles, anchors verified identities on-chain, and builds community trust — one block at a time.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="navigateTo('verify')">
+            <span>Verify Identity</span>
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1L15 8L8 15M1 8H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="btn-ghost" onclick="navigateTo('dashboard')">
+            Live Dashboard
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="h-stat">
+            <span class="h-stat-num" data-target="48291">0</span>
+            <span class="h-stat-label">Profiles Scanned</span>
+          </div>
+          <div class="h-stat-divider"></div>
+          <div class="h-stat">
+            <span class="h-stat-num" data-target="12847">0</span>
+            <span class="h-stat-label">Fakes Detected</span>
+          </div>
+          <div class="h-stat-divider"></div>
+          <div class="h-stat">
+            <span class="h-stat-num" data-target="99">0</span>
+            <span class="h-stat-label">% Accuracy</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="chain-visual">
+          <div class="block-node active-node">
+            <div class="block-inner">
+              <div class="block-label">GENESIS</div>
+              <div class="block-hash">0x4f8a…</div>
+            </div>
+          </div>
+          <div class="chain-line"></div>
+          <div class="block-node">
+            <div class="block-inner">
+              <div class="block-label">VERIFIED</div>
+              <div class="block-hash">0x9e3c…</div>
+            </div>
+          </div>
+          <div class="chain-line"></div>
+          <div class="block-node flagged-node">
+            <div class="block-inner">
+              <div class="block-label">FLAGGED</div>
+              <div class="block-hash">0x1b7f…</div>
+            </div>
+          </div>
+          <div class="chain-line"></div>
+          <div class="block-node">
+            <div class="block-inner">
+              <div class="block-label">PENDING</div>
+              <div class="block-hash">0x7d2e…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="section features-section">
+      <div class="section-header">
+        <span class="section-label">Core Capabilities</span>
+        <h2 class="section-title">Everything you need to fight<br/><span class="gradient-text">digital deception</span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-tilt>
+          <div class="feature-icon">🔗</div>
+          <h3>On-Chain Identity</h3>
+          <p>Every verified identity is anchored in an immutable blockchain record. No tampering. No fakes surviving the ledger.</p>
+          <div class="feature-accent"></div>
+        </div>
+        <div class="feature-card feature-card--highlight" data-tilt>
+          <div class="feature-icon">🤖</div>
+          <h3>AI Detection Engine</h3>
+          <p>Multi-layer AI analysis: username similarity, behavioral patterns, metadata consistency, and cross-platform matching.</p>
+          <div class="feature-accent"></div>
+        </div>
+        <div class="feature-card" data-tilt>
+          <div class="feature-icon">🌐</div>
+          <h3>Cross-Platform Scan</h3>
+          <p>Scan Twitter, Instagram, Telegram & Discord simultaneously. Detect coordinated fake networks at scale.</p>
+          <div class="feature-accent"></div>
+        </div>
+        <div class="feature-card" data-tilt>
+          <div class="feature-icon">📦</div>
+          <h3>IPFS Evidence Store</h3>
+          <p>All verification evidence is pinned to IPFS — decentralized, tamper-proof, permanently accessible.</p>
+          <div class="feature-accent"></div>
+        </div>
+        <div class="feature-card" data-tilt>
+          <div class="feature-icon">🏆</div>
+          <h3>Community Trust Score</h3>
+          <p>Dynamic reputation score updated by community reports, verification history, and behavioral signals.</p>
+          <div class="feature-accent"></div>
+        </div>
+        <div class="feature-card" data-tilt>
+          <div class="feature-icon">⚡</div>
+          <h3>Real-Time Alerts</h3>
+          <p>Instant notifications when impersonators or duplicate accounts are detected across platforms.</p>
+          <div class="feature-accent"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="section hiw-section">
+      <div class="section-header">
+        <span class="section-label">Process</span>
+        <h2 class="section-title">How <span class="gradient-text">TruthChain</span> works</h2>
+      </div>
+      <div class="hiw-steps">
+        <div class="hiw-step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>Submit Profile</h3>
+            <p>Enter a wallet address, username, or ENS name. Select platforms to scan.</p>
+          </div>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="hiw-step">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>AI Analysis</h3>
+            <p>Our engine analyzes 40+ signals: metadata, behavior, duplication patterns, report history.</p>
+          </div>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="hiw-step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>Blockchain Anchor</h3>
+            <p>Verdict is encoded in a transaction and stored immutably on-chain with a unique hash.</p>
+          </div>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="hiw-step">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <h3>Trust Certificate</h3>
+            <p>Verified profiles receive a cryptographic certificate. Flagged profiles are publicly warned.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-items" id="tickerItems"></div>
+        <div class="ticker-items" id="tickerItems2" aria-hidden="true"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       VERIFY PAGE
+  ══════════════════════════════════════ -->
+  <section class="page" id="page-verify">
+    <div class="page-header">
+      <span class="section-label">Identity Check</span>
+      <h2 class="page-title">Verify a <span class="gradient-text">Profile</span></h2>
+      <p class="page-subtitle">Enter any wallet address, username, or ENS domain to run a full AI + blockchain identity check.</p>
+    </div>
+
+    <div class="verify-layout">
+      <div class="verify-form-panel">
+        <div class="form-card">
+          <div class="form-group">
+            <label class="form-label">Identity Input</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔍</span>
+              <input type="text" id="verifyInput" class="form-input" placeholder="@username, 0x…wallet, name.eth" autocomplete="off"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Platforms</label>
+            <div class="platform-pills">
+              <button class="platform-pill active" data-platform="twitter">𝕏 Twitter</button>
+              <button class="platform-pill" data-platform="instagram">📷 Instagram</button>
+              <button class="platform-pill" data-platform="telegram">✈️ Telegram</button>
+              <button class="platform-pill" data-platform="discord">🎮 Discord</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Scan Depth</label>
+            <div class="scan-depth-options">
+              <label class="radio-option">
+                <input type="radio" name="scanDepth" value="quick" checked/> Quick Scan
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="scanDepth" value="deep"/> Deep Analysis
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="scanDepth" value="crossplatform"/> Cross-Platform
+              </label>
+            </div>
+          </div>
+
+          <button class="btn-primary full-width" id="verifyBtn" onclick="runVerification()">
+            <span id="verifyBtnText">Run Verification</span>
+          </button>
+
+          <div class="history-link" onclick="toggleVerifyHistory()">
+            📋 View Verification History
+          </div>
+        </div>
+
+        <!-- History Panel -->
+        <div class="history-panel" id="historyPanel" style="display:none">
+          <div class="history-header">
+            <span>Recent Verifications</span>
+            <button class="clear-btn" onclick="clearHistory()">Clear All</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+
+      <!-- AI State Display -->
+      <div class="ai-state-panel" id="aiStatePanel" style="display:none">
+        <div class="ai-brain">
+          <div class="brain-rings">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+          </div>
+          <div class="brain-center">AI</div>
+        </div>
+        <div class="ai-status-text" id="aiStatusText">Initializing...</div>
+        <div class="ai-steps" id="aiSteps">
+          <div class="ai-step-item pending" id="step1">📡 Fetching metadata</div>
+          <div class="ai-step-item pending" id="step2">🧠 Behavioral analysis</div>
+          <div class="ai-step-item pending" id="step3">🔗 Blockchain lookup</div>
+          <div class="ai-step-item pending" id="step4">📊 Scoring identity</div>
+          <div class="ai-step-item pending" id="step5">⛓️ Anchoring result</div>
+        </div>
+        <div class="loading-bar-wrap">
+          <div class="loading-bar" id="loadingBar"></div>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="result-card" id="resultCard" style="display:none">
+        <div class="result-header">
+          <div class="result-avatar" id="resultAvatar"></div>
+          <div class="result-identity">
+            <div class="result-username" id="resultUsername"></div>
+            <div class="result-platform" id="resultPlatform"></div>
+          </div>
+          <div class="result-status-badge" id="resultStatusBadge"></div>
+        </div>
+
+        <div class="trust-score-section">
+          <div class="trust-label">Trust Score</div>
+          <div class="trust-score-display">
+            <div class="trust-ring" id="trustRing">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" class="ring-track"/>
+                <circle cx="60" cy="60" r="52" class="ring-fill" id="trustRingFill"/>
+              </svg>
+              <div class="trust-score-num" id="trustScoreNum">0</div>
+            </div>
+            <div class="trust-meta">
+              <div class="meta-row"><span class="meta-label">Followers</span><span class="meta-val" id="rFollowers">—</span></div>
+              <div class="meta-row"><span class="meta-label">Account Age</span><span class="meta-val" id="rAge">—</span></div>
+              <div class="meta-row"><span class="meta-label">Reports</span><span class="meta-val" id="rReports">—</span></div>
+              <div class="meta-row"><span class="meta-label">Risk Level</span><span class="meta-val risk-badge" id="rRisk">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="evidence-panels">
+          <div class="evidence-panel red-panel" id="riskPanel">
+            <div class="ep-title">⚠ Risk Signals</div>
+            <ul id="riskList"></ul>
+          </div>
+          <div class="evidence-panel green-panel" id="positivePanel">
+            <div class="ep-title">✓ Positive Evidence</div>
+            <ul id="positiveList"></ul>
+          </div>
+        </div>
+
+        <div class="why-flagged" id="whyFlagged" style="display:none">
+          <div class="wf-title">🔍 Why Flagged?</div>
+          <div class="wf-body" id="whyFlaggedBody"></div>
+        </div>
+
+        <div class="tx-section">
+          <div class="tx-label">Blockchain Transaction</div>
+          <div class="tx-hash" id="txHash"></div>
+          <div class="tx-block" id="txBlock"></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-danger" id="reportBtn" onclick="reportProfile()">🚨 Report Profile</button>
+          <button class="btn-ghost" onclick="navigateTo('compare')">Compare Profiles</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       COMPARE PAGE
+  ══════════════════════════════════════ -->
+  <section class="page" id="page-compare">
+    <div class="page-header">
+      <span class="section-label">AI Comparison Tool</span>
+      <h2 class="page-title">Profile <span class="gradient-text">Comparison</span></h2>
+      <p class="page-subtitle">Compare 2 or more profiles to detect shared identity, coordinated behavior, or impersonation.</p>
+    </div>
+
+    <div class="compare-layout">
+      <div class="compare-inputs">
+        <div class="compare-input-group" id="compareInputGroup">
+          <div class="compare-input-row">
+            <span class="compare-num">1</span>
+            <input type="text" class="form-input compare-field" placeholder="@username or wallet…" />
+            <select class="platform-select compare-platform">
+              <option value="twitter">𝕏 Twitter</option>
+              <option value="instagram">📷 Instagram</option>
+              <option value="telegram">✈️ Telegram</option>
+              <option value="discord">🎮 Discord</option>
+            </select>
+          </div>
+          <div class="compare-input-row">
+            <span class="compare-num">2</span>
+            <input type="text" class="form-input compare-field" placeholder="@username or wallet…" />
+            <select class="platform-select compare-platform">
+              <option value="twitter">𝕏 Twitter</option>
+              <option value="instagram">📷 Instagram</option>
+              <option value="telegram">✈️ Telegram</option>
+              <option value="discord">🎮 Discord</option>
+            </select>
+          </div>
+        </div>
+        <div class="compare-actions">
+          <button class="btn-ghost small" onclick="addCompareRow()">+ Add Profile</button>
+          <button class="btn-primary" onclick="runComparison()">Compare Profiles</button>
+        </div>
+      </div>
+
+      <div class="compare-result" id="compareResult" style="display:none">
+        <div class="compare-verdict" id="compareVerdict"></div>
+        <div class="similarity-bars" id="similarityBars"></div>
+        <div class="compare-table" id="compareTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       UPLOAD PAGE
+  ══════════════════════════════════════ -->
+  <section class="page" id="page-upload">
+    <div class="page-header">
+      <span class="section-label">Evidence Vault</span>
+      <h2 class="page-title">Upload <span class="gradient-text">Evidence</span></h2>
+      <p class="page-subtitle">Drag and drop screenshots, documents, or profile exports. We hash, pin to IPFS, and anchor to the blockchain.</p>
+    </div>
+
+    <div class="upload-layout">
+      <div class="dropzone" id="dropzone">
+        <div class="dropzone-inner">
+          <div class="drop-icon">
+            <svg viewBox="0 0 64 64" fill="none"><path d="M32 8v32M20 28l12-12 12 12M12 44v8a4 4 0 004 4h32a4 4 0 004-4v-8" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="drop-text">Drop files here or <span class="drop-link" onclick="document.getElementById('fileInput').click()">browse</span></div>
+          <div class="drop-sub">PNG, JPG, PDF, JSON — max 50 MB each</div>
+          <input type="file" id="fileInput" multiple style="display:none" onchange="handleFileSelect(this.files)"/>
+        </div>
+      </div>
+
+      <div class="upload-files-list" id="uploadFilesList"></div>
+
+      <div class="upload-result" id="uploadResult" style="display:none">
+        <div class="upload-result-grid">
+          <div class="ur-card">
+            <div class="ur-label">SHA-256 Hash</div>
+            <div class="ur-value mono" id="urHash"></div>
+          </div>
+          <div class="ur-card">
+            <div class="ur-label">IPFS CID</div>
+            <div class="ur-value mono" id="urIPFS"></div>
+          </div>
+          <div class="ur-card">
+            <div class="ur-label">Block Number</div>
+            <div class="ur-value mono" id="urBlock"></div>
+          </div>
+          <div class="ur-card">
+            <div class="ur-label">Tx Hash</div>
+            <div class="ur-value mono" id="urTx"></div>
+          </div>
+        </div>
+        <div class="blockchain-tx-visual" id="blockchainTxVisual"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       DASHBOARD PAGE
+  ══════════════════════════════════════ -->
+  <section class="page" id="page-dashboard">
+    <div class="page-header">
+      <span class="section-label">Control Center</span>
+      <h2 class="page-title">Live <span class="gradient-text">Dashboard</span></h2>
+      <p class="page-subtitle">Real-time overview of the TruthChain network — scans, detections, and blockchain state.</p>
+    </div>
+
+    <!-- Stats cards -->
+    <div class="dash-stats" id="dashStats">
+      <div class="dash-stat-card">
+        <div class="dsc-icon">📊</div>
+        <div class="dsc-num" id="dsTotalScans">0</div>
+        <div class="dsc-label">Total Scans</div>
+        <div class="dsc-bar"><div class="dsc-bar-fill" style="width:78%"></div></div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dsc-icon">✅</div>
+        <div class="dsc-num" id="dsVerified">0</div>
+        <div class="dsc-label">Verified Genuine</div>
+        <div class="dsc-bar"><div class="dsc-bar-fill green" style="width:62%"></div></div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dsc-icon">🚨</div>
+        <div class="dsc-num" id="dsFake">0</div>
+        <div class="dsc-label">Fakes Detected</div>
+        <div class="dsc-bar"><div class="dsc-bar-fill red" style="width:45%"></div></div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dsc-icon">⚠️</div>
+        <div class="dsc-num" id="dsSuspicious">0</div>
+        <div class="dsc-label">Suspicious</div>
+        <div class="dsc-bar"><div class="dsc-bar-fill orange" style="width:30%"></div></div>
+      </div>
+    </div>
+
+    <div class="dash-body">
+      <!-- Live detections -->
+      <div class="dash-panel detections-panel">
+        <div class="panel-header">
+          <span>🔴 Live Detections</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="detections-list" id="detectionsList"></div>
+      </div>
+
+      <!-- Status distribution -->
+      <div class="dash-panel distribution-panel">
+        <div class="panel-header"><span>📈 Status Distribution</span></div>
+        <div class="dist-bars" id="distBars"></div>
+        <div class="dist-chart" id="distChart"></div>
+      </div>
+
+      <!-- Latest blocks -->
+      <div class="dash-panel blocks-panel full-width">
+        <div class="panel-header">
+          <span>⛓️ Latest Blocks</span>
+          <button class="btn-ghost tiny" onclick="addNewBlock()">Mine Block</button>
+        </div>
+        <div class="blocks-chain" id="blocksChain"></div>
+      </div>
+    </div>
+
+    <div class="dash-actions">
+      <button class="btn-primary" onclick="navigateTo('verify')">⚡ Quick Verify</button>
+      <button class="btn-ghost" onclick="refreshDashboard()">🔄 Refresh</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─── CHATBOT ─── -->
+<div class="chatbot-container" id="chatbotContainer">
+  <button class="chatbot-trigger" id="chatbotTrigger" onclick="toggleChatbot()">
+    <span class="chatbot-icon" id="chatbotIcon">🤖</span>
+    <span class="chatbot-pulse"></span>
+  </button>
+  <div class="chatbot-window" id="chatbotWindow" style="display:none">
+    <div class="chatbot-header">
+      <div class="chatbot-identity">
+        <div class="chatbot-avatar">AI</div>
+        <div>
+          <div class="chatbot-name">TruthBot</div>
+          <div class="chatbot-status"><span class="status-dot"></span> Online</div>
+        </div>
+      </div>
+      <button class="chatbot-close" onclick="toggleChatbot()">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages"></div>
+    <div class="chatbot-suggestions" id="chatbotSuggestions">
+      <button onclick="askBot('Why is this profile fake?')">Why fake?</button>
+      <button onclick="askBot('How does verification work?')">How it works</button>
+      <button onclick="askBot('What is a trust score?')">Trust score</button>
+      <button onclick="askBot('How is blockchain used?')">Blockchain</button>
+    </div>
+    <div class="chatbot-input-row">
+      <input type="text" id="chatInput" class="chatbot-input" placeholder="Ask TruthBot…" onkeydown="if(event.key==='Enter') sendChat()"/>
+      <button class="chatbot-send" onclick="sendChat()">↑</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TOAST ─── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
